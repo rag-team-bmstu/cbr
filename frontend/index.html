@@ -30,290 +30,386 @@
         <img src="assets/hero-search.png" alt="">
     </button>
 
-<nav aria-label="Основная навигация"><button data-nav="search" aria-current="page">Поиск</button><button data-nav="catalog">Каталог</button><button data-nav="history">История</button></nav>
-<div class="account"><button id="accountButton" class="secondary" aria-expanded="false">Войти</button><div id="accountMenu" class="account-menu hidden"><button data-nav="history">История</button><button id="logoutButton">Выйти</button></div></div></header>
+    <nav aria-label="Основная навигация">
+        <button type="button" data-nav="search" aria-current="page">Поиск</button>
+        <button type="button" data-nav="catalog">Каталог</button>
+        <button type="button" data-nav="history">История</button>
+        <button type="button" data-nav="upload">Распознать текст</button>
+    </nav>
+
+    <div class="account">
+        <button type="button" id="accountButton" class="secondary" aria-expanded="false">Войти</button>
+        <div id="accountMenu" class="account-menu hidden">
+            <button type="button" data-nav="history">История</button>
+            <button type="button" id="logoutButton">Выйти</button>
+        </div>
+    </div>
+
+</header>
 
 
 <main class="page">
+
+    <div class="server-banner hidden" id="serverOfflineBar" role="status">
+        <span id="serverOfflineText">Нет подключения к серверу. Проверьте подключение или обновите адрес сервера.</span>
+        <button type="button" class="secondary" data-open-api>Подключить сервер</button>
+    </div>
 
     <!-- =========================
          ОСНОВНОЙ ПОИСК
     ========================== -->
 
-    <div id="searchScreen"><section class="search-section">
+    <div id="searchScreen">
+        <section class="search-section">
 
-        <div class="hero">
+            <div class="hero">
 
-            <div class="hero-text">
-                <h1>Найдите нужный документ</h1>
-                <p>Задай вопрос</p>
-            </div>
+                <div class="hero-text">
+                    <h1>Найдите нужный документ</h1>
+                    <p>Задайте вопрос по законам, актам и разъяснениям финансового рынка</p>
+                </div>
 
-            <img
-                class="hero-illustration"
-                src="assets/hero-search.png"
-                alt=""
-            >
-
-        </div>
-
-
-        <form
-            class="search-form"
-            id="searchForm"
-        >
-
-            <div
-                class="search-input-wrapper"
-                id="inputWrapper"
-            >
-
-                <svg
-                    class="input-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
+                <img
+                    class="hero-illustration"
+                    src="assets/hero-search.png"
+                    alt=""
+                    decoding="async"
                 >
-                    <circle cx="10" cy="10" r="6"></circle>
-                    <line x1="15" y1="15" x2="21" y2="21"></line>
-                </svg>
-
-                <input
-                    id="searchInput"
-                    type="text"
-                    aria-label="Введите вопрос" placeholder="Введите вопрос"
-                    autocomplete="off"
-                >
-
-                <button
-                    type="button"
-                    class="clear-button"
-                    id="clearButton"
-                    aria-label="Очистить запрос"
-                >
-                    ×
-                </button>
 
             </div>
 
-            <button
-                type="submit"
-                class="search-button"
-            >
-                Найти
-            </button>
 
-        </form><button type="button" id="uploadButton" class="secondary upload-button">Загрузить документ</button>
+            <form class="search-form" id="searchForm">
 
+                <div class="search-input-wrapper" id="inputWrapper">
 
-        <div
-            class="validation-message"
-            id="validationMessage"
-        >
-            <span>!</span>
-            Введите вопрос для поиска.
-        </div>
+                    <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10" cy="10" r="6"></circle>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                    </svg>
 
+                    <input
+                        id="searchInput"
+                        type="text"
+                        aria-label="Введите вопрос"
+                        placeholder="Введите вопрос о банковском или финансовом регулировании"
+                        maxlength="1200"
+                        autocomplete="off"
+                    >
 
-        <div
-            class="examples"
-            id="mainExamples"
-        >
-
-            <p>Примеры запросов:</p>
-
-            <div class="example-list">
-
-                <button
-                    type="button"
-                    data-query="Какие требования предъявляются к идентификации клиента?"
-                >
-                    Требования к идентификации клиента
-                </button>
-
-                <button
-                    type="button"
-                    data-query="В какие сроки рассматривается обращение клиента банка?"
-                >
-                    Срок рассмотрения обращения
-                </button>
-
-                <button
-                    type="button"
-                    data-query="В каких случаях банк может отказать клиенту в проведении операции?"
-                >
-                    Ограничения на проведение операций
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         ЗАГРУЗКА
-    ========================== -->
-
-    <section
-        class="state-card loading-state hidden"
-        id="loadingState"
-    >
-
-        <img
-            class="loading-illustration"
-            src="assets/loading-search.png"
-            alt=""
-        >
-
-        <h2>Ищем подходящие документы...</h2>
-
-        <p>
-            Это может занять несколько секунд.
-        </p>
-
-        <div class="loading-dots">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         РЕЗУЛЬТАТЫ
-    ========================== -->
-
-    <section
-        class="results hidden"
-        id="resultsState"
-    >
-
-        <article class="answer-card">
-
-            <div class="answer-content">
-
-                <div class="answer-header">
-
-                    <h2>
-                        Ответ по найденным материалам
-                    </h2>
-
-                    <span class="demo-badge">
-                        Демонстрационный ответ
-                    </span>
+                    <button
+                        type="button"
+                        class="clear-button"
+                        id="clearButton"
+                        aria-label="Очистить запрос"
+                    >
+                        ×
+                    </button>
 
                 </div>
 
-                <p>
-                    Банк может ограничить или отказать в проведении операции
-                    в случаях, предусмотренных законодательством и внутренними
-                    процедурами контроля. Конкретное решение зависит от
-                    обстоятельств операции и применимых нормативных требований.
-                </p>
+                <button type="submit" class="search-button" id="searchSubmit">
+                    Найти
+                </button>
 
-                <div class="answer-sources" id="answerSources"></div>
+            </form>
 
+            <div class="search-actions">
+                <button type="button" id="uploadButton" class="secondary upload-button">
+                    Загрузить документ
+                </button>
             </div>
 
 
-            <img
-                class="answer-decoration"
-                src="assets/document-stack.png"
-                alt=""
-            >
-
-        </article>
+            <div class="validation-message" id="validationMessage" role="alert">
+                <span>!</span>
+                Введите вопрос для поиска.
+            </div>
 
 
-        <div class="results-heading">
+            <div class="examples" id="mainExamples">
 
-            <h2>Найденные документы</h2>
+                <p>Примеры запросов:</p>
 
-            <span>2 результата</span>
+                <div class="example-list">
 
-        </div>
+                    <button
+                        type="button"
+                        data-query="Какие требования предъявляются к идентификации клиента?"
+                    >
+                        Требования к идентификации клиента
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="В какие сроки рассматривается обращение клиента банка?"
+                    >
+                        Срок рассмотрения обращения
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="Что делать, если банк отказал в операции по 115-ФЗ?"
+                    >
+                        Отказ в операции по 115-ФЗ
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="Как оформить ипотечные каникулы?"
+                    >
+                        Ипотечные каникулы
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="Как подать заявление на самозапрет на кредиты?"
+                    >
+                        Самозапрет на кредиты
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
 
 
-<div id="searchDocuments"></div>
+        <!-- =========================
+             ЗАГРУЗКА
+        ========================== -->
+
+        <section class="state-card loading-state hidden" id="loadingState" role="status" aria-live="polite">
+
+            <img class="loading-illustration" src="assets/loading-search.png" alt="" loading="lazy" decoding="async">
+
+            <h2>Ищем подходящие документы...</h2>
+
+            <p id="loadingSubtitle">
+                Подбираем фрагменты из базы документов и формируем ответ с указанием источников.
+            </p>
+
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             РЕЗУЛЬТАТЫ
+        ========================== -->
+
+        <section class="results hidden" id="resultsState">
+
+            <div class="history-replay-bar hidden" id="historyReplayBar">
+                <span id="historyReplayLabel">Сохранённый результат из истории</span>
+                <button type="button" class="source-button" id="refreshHistorySearch">Обновить поиск ↻</button>
+            </div>
+
+            <article class="answer-card" id="answerCard">
+
+                <div class="answer-content">
+
+                    <div class="answer-header">
+
+                        <h2>Ответ по найденным материалам</h2>
+
+                    </div>
+
+                    <p id="answerText"></p>
+
+                    <div class="answer-sources" id="answerSources"></div>
+
+                </div>
+
+                <img class="answer-decoration" src="assets/document-stack.png" alt="" loading="lazy" decoding="async">
+
+            </article>
+
+
+            <div class="results-heading">
+                <h2>Найденные документы</h2>
+                <span id="resultsCount"></span>
+            </div>
+
+            <div id="searchDocuments"></div>
+
+        </section>
+
+
+        <!-- =========================
+             НИЧЕГО НЕ НАЙДЕНО
+        ========================== -->
+
+        <section class="state-card no-results hidden" id="noResultsState">
+
+            <img class="empty-illustration" src="assets/empty-search.png" alt="" loading="lazy" decoding="async">
+
+            <h2 id="noResultsTitle">По вашему запросу ничего не найдено.</h2>
+
+            <p id="noResultsText">
+                Попробуйте уточнить формулировку или указать номер нормативного акта.
+            </p>
+
+            <div class="examples no-results-examples">
+
+                <p>Примеры запросов:</p>
+
+                <div class="example-list">
+
+                    <button
+                        type="button"
+                        data-query="Какие требования предъявляются к идентификации клиента?"
+                    >
+                        Требования к идентификации клиента
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="В какие сроки рассматривается обращение клиента банка?"
+                    >
+                        Срок рассмотрения обращения
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="Что делать, если банк отказал в операции по 115-ФЗ?"
+                    >
+                        Отказ в операции по 115-ФЗ
+                    </button>
+
+                    <button
+                        type="button"
+                        data-query="Как оформить ипотечные каникулы?"
+                    >
+                        Ипотечные каникулы
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================
+         КАТАЛОГ ДОКУМЕНТОВ
+    ========================== -->
+
+    <section id="catalogScreen" class="hidden">
+
+        <h1 class="screen-title">Каталог документов</h1>
+        <p class="subtitle" id="catalogSubtitle">
+            Федеральные законы, кодексы, акты и разъяснения Банка России
+        </p>
+
+        <input
+            class="field"
+            id="catalogQuery"
+            type="search"
+            aria-label="Поиск по названию или номеру документа"
+            placeholder="Поиск по названию, номеру акта (например, 115-ФЗ, 762-П) или органу"
+        >
+
+        <div id="statusFilters" class="filters" role="group" aria-label="Фильтр по статусу"></div>
+
+        <label class="type-label">
+            Тип документа
+            <select id="typeFilter" class="field">
+                <option value="">Все типы</option>
+            </select>
+        </label>
+
+        <p id="catalogCount" role="status"></p>
+
+        <div id="catalogDocuments"></div>
+
+        <div id="catalogPagination" class="pagination hidden"></div>
+
     </section>
 
 
     <!-- =========================
-         НИЧЕГО НЕ НАЙДЕНО
+         ИСТОРИЯ ПОИСКА
     ========================== -->
 
-    <section
-        class="state-card no-results hidden"
-        id="noResultsState"
-    >
+    <section id="historyScreen" class="hidden"></section>
 
-        <img
-            class="empty-illustration"
-            src="assets/empty-search.png"
-            alt=""
-        >
 
-        <h2>
-            По вашему запросу ничего не найдено.
-        </h2>
+    <!-- =========================
+         РАСПОЗНАВАНИЕ ТЕКСТА
+    ========================== -->
 
-        <p>
-            Попробуйте изменить формулировку.
+    <section id="uploadScreen" class="hidden">
+
+        <h1 class="screen-title">Распознать текст</h1>
+        <p class="subtitle">
+            Загрузите скан, фотографию или PDF — система извлечёт текст и найдёт похожие документы в базе
         </p>
 
-
-        <div class="examples no-results-examples">
-
-            <p>Примеры запросов:</p>
-
-            <div class="example-list">
-
-                <button
-                    type="button"
-                    data-query="Какие требования предъявляются к идентификации клиента?"
-                >
-                    Требования к идентификации клиента
-                </button>
-
-                <button
-                    type="button"
-                    data-query="В какие сроки рассматривается обращение клиента банка?"
-                >
-                    Срок рассмотрения обращения
-                </button>
-
-                <button
-                    type="button"
-                    data-query="В каких случаях банк может отказать клиенту в проведении операции?"
-                >
-                    Ограничения на проведение операций
-                </button>
-
-            </div>
-
-        </div>
+        <div id="uploadContent"></div>
 
     </section>
 
-</div>
-<section id="catalogScreen" class="hidden"><h1 class="screen-title">Каталог документов</h1><p class="subtitle">Нормативные документы финансовой сферы</p><p class="demo-note">Демонстрационные документы, реквизиты и связи</p><input class="field" id="catalogQuery" aria-label="Поиск по названию или номеру документа" placeholder="Поиск по названию или номеру документа"><div id="statusFilters" class="filters"></div><label class="type-label">Тип документа <select id="typeFilter" class="field"><option value="">Все типы</option><option>Федеральный закон</option><option>Положение</option><option>Указание</option></select></label><p id="catalogCount" role="status"></p><div id="catalogDocuments"></div></section>
-<section id="historyScreen" class="hidden"></section>
-<section id="uploadScreen" class="hidden"><h1 class="screen-title">Загрузить документ</h1><p class="subtitle">Найдите похожий документ по скану или файлу</p><p class="demo-note">Демонстрация: файл остаётся на устройстве, содержимое не анализируется.</p><div id="uploadContent"></div></section>
-<p class="prototype-note">Frontend-прототип · демонстрационные данные</p></main>
-<input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.pdf" hidden>
-<dialog id="authDialog" aria-labelledby="authTitle"><button class="dialog-close" data-close-auth aria-label="Закрыть">×</button><h2 id="authTitle">Вход</h2><p class="demo-note">Демонстрационный вход. Используйте вымышленные данные.</p><form id="authForm"></form><button id="authSwitch" class="source-button"></button></dialog>
+
+    <div class="footer-row">
+        <p class="prototype-note" id="corpusFooter">
+            База нормативных документов Банка России и ЭБПИ
+        </p>
+        <button type="button" class="source-button footer-server-btn" data-open-api id="serverConfigBtn">
+            Подключение к серверу
+        </button>
+    </div>
+
+</main>
+
+<input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.heic,.pdf" hidden>
+
+<dialog id="authDialog" aria-labelledby="authTitle">
+    <button type="button" class="dialog-close" data-close-auth aria-label="Закрыть">×</button>
+    <h2 id="authTitle">Вход</h2>
+    <p class="demo-note" id="authSubtitle">Войдите, чтобы сохранять историю поисковых запросов.</p>
+    <form id="authForm"></form>
+    <button type="button" id="authSwitch" class="source-button"></button>
+</dialog>
+
+<dialog id="apiDialog" aria-labelledby="apiDialogTitle">
+    <button type="button" class="dialog-close" data-close-api aria-label="Закрыть">×</button>
+    <h2 id="apiDialogTitle">Сервер API</h2>
+    <p class="demo-note">
+        Укажите HTTPS-адрес сервера или оставьте поле пустым для локального запуска.
+    </p>
+    <form id="apiForm">
+        <label>
+            Адрес сервера (URL)
+            <input
+                class="field"
+                id="apiUrlInput"
+                name="apiBase"
+                type="url"
+                placeholder="https://example.lhr.life"
+                autocomplete="off"
+            >
+        </label>
+        <p id="apiError" role="alert"></p>
+        <div class="api-form-actions">
+            <button type="submit" class="search-button" id="apiSubmit">Подключить</button>
+            <button type="button" class="secondary" id="apiResetBtn">Сбросить</button>
+        </div>
+    </form>
+</dialog>
 
 
 <!-- =========================
      ЗАТЕМНЕНИЕ DRAWER
 ========================== -->
 
-<div
-    class="drawer-overlay hidden"
-    id="drawerOverlay"
-></div>
+<div class="drawer-overlay hidden" id="drawerOverlay"></div>
 
 
 <!-- =========================
@@ -322,31 +418,24 @@
 
 <aside
     class="drawer"
-    id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" inert
+    id="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerHeading"
+    inert
 >
 
     <div class="drawer-header">
-
-        <h2 id="drawerHeading">
-            Информация о документе
-        </h2>
-
-        <button
-            type="button"
-            id="closeDrawer"
-            aria-label="Закрыть"
-        >
-            ×
-        </button>
-
+        <h2 id="drawerHeading">Информация о документе</h2>
+        <button type="button" id="closeDrawer" aria-label="Закрыть">×</button>
     </div>
-
 
     <div class="drawer-body" id="drawerBody"></div>
 
 </aside>
 
 
+<script src="config.js"></script>
 <script src="script.js"></script>
 
 </body>

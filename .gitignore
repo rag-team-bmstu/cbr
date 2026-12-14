@@ -1,0 +1,15 @@
+/.env
+/.venv/
+/.cache/
+.vercel/
+.DS_Store
+__pycache__/
+*.py[cod]
+
+/bm25_benchmark/
+/data/app.db
+/data/app.db-*
+/data/official/
+/data/curated.jsonl
+/scripts/
+/ЗАПУСК_ПОКАЗА.command
